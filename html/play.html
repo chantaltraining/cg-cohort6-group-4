@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cape Memory Match - Play</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cape Memory Match</h1>
+        <nav>
+            <a href="../html/index.html">Home</a>
+            <a href="../html/instructions.html">Instructions</a>
+            <a href="../html/play.html">Play</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Step 1: player types their name -->
+        <section id="start-section">
+            <h2>Enter your name</h2>
+            <input type="text" id="player-name" placeholder="Your name">
+            <p id="error-message"></p>
+            <button id="start-button">Start game</button>
+        </section>
+
+        <!-- Step 2: game information -->
+        <section id="info-section">
+            <p>Level: <span id="level">1</span></p>
+            <p>Score: <span id="score">0</span></p>
+            <p>Time left: <span id="timer">60</span></p>
+            <p>Moves: <span id="moves">0</span></p>
+        </section>
+
+        <!-- Step 3: JavaScript puts the cards in here -->
+        <section id="game-board">
+        </section>
+
+        <!-- Step 4: win or lose message -->
+        <section id="result-section">
+            <h2 id="result-message"></h2>
+            <button id="next-level-button">Next level</button>
+            <button id="try-again-button">Try again</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Cape Memory Match - Front-end Development Project</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../assets/javascript/script.js"></script>
+</body>
+</html>

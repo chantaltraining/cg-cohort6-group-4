@@ -1,0 +1,323 @@
+html, body {
+    min-height: 100vh;
+    margin: 0;
+    
+
+}
+main{
+    flex: 0;
+}
+
+/* basic layout */
+body {
+    display: flex;
+    flex-direction: column;
+    /* stack at top, no big gap */
+    justify-content: flex-start;
+    box-sizing: border-box;
+    border: 10px solid rgb(84, 84, 177);
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url(../images/background.jpeg); 
+    background-size: cover;
+    padding: 20px;
+    min-height: 100vh;
+    background: url(../images/background.jpeg);
+
+}
+
+header {
+    padding: 2px;
+}
+
+
+
+h1 {
+
+    color:yellow;
+    font-weight: bolder;
+    margin-bottom:5px;
+    font-size: 45px;
+    margin-top: 0;
+
+
+}
+
+
+
+label {
+    color: blue;
+}
+
+nav {
+    border: 5px solid blue;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0.0rem 5%;
+    background-color: rgb(114, 168, 248);
+    /* position: sticky;
+    z-index: 1000; */
+    font-size: larger;
+    font-weight: 800;
+    max-width: 500px;
+    width: 90%;
+    margin: 0 auto;
+
+}
+#info-section{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    color: #ffffff;
+}
+img {
+    width: 300px;
+    height: 200px;
+    margin: 10px;
+    margin-bottom: 2px;
+}
+h2{
+    margin: 5px;
+    color: #ffffff;
+    
+}
+#carousel .slide{
+    font-size: larger;
+    font-weight: 600;
+    
+
+}
+input{
+    margin: 5px;border-radius: 5px;
+    height: 30px;
+}
+p{
+    margin: 2px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+.button {
+    display: inline-block;
+    background-color: blue;
+    text-decoration: none;
+    padding: 12px 25px;
+    margin: 2px;
+    border: 3px solid yellow;
+    border-radius: 25px;
+    font-weight: bold;
+    color: white;
+
+}
+
+button {
+    font-size: 24px;
+    font-weight: 600;
+    border: 4px solid yellow;
+    border-radius: 20px;
+    background-color: blue;
+    padding: 14px 24px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.1s ease;
+    margin: 5px;
+    color: #ffffff;
+
+
+}
+
+/* Only applies to devices with a mouse /trackpad */
+@media(hover: hover) {
+    button:hover {
+        background-color: blue;
+        transform: translateY(-2px);
+        /* slight lift on hover */
+    }
+}
+
+/* Applies when clicked with a mouse or tapped on a phone */
+button:active {
+    transform: scale(0.96);
+    /* Subtle pressdown effect */
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-family: monospace;
+}
+
+
+/* 4x3 Card Grid */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 15px;
+    justify-content: center;
+    /* Enables 3D flip space */
+}
+
+/* 4 columns for Level 2 (8 cards) and Level 3 (12 cards) */
+#game-board.four-columns {
+    grid-template-columns: repeat(4, 120px);
+}
+/* Card Styling */
+.card {
+    width: 120px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Apply positioning and 3D rules directly to .card-front and .card-back */
+.card-front,
+.card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Front of card (face down) */
+.card-front {
+    background-color: rgb(247, 209, 160);
+    color: white;
+    font-size: 2rem;
+}
+
+/* Back of card (animal revealed) */
+.card-back {
+    background-color: #ffffff;
+    color:yellow;
+    border: 2px solid #2c5e3b;
+    transform: rotateY(180deg);
+    font-size: 3.5rem;
+}
+
+/* Visual style for matched pairs */
+.card.matched {
+    cursor: default;
+}
+
+.card.matched .card-back {
+    background-color: #e6ffed;
+    border: 4px solid #28a745;
+    box-shadow: 0 0 12px rgba(40, 167, 69, 0.7);
+    opacity: 0.85;
+}
+
+
+footer p {
+    max-width: 650px;
+    width: 90%;
+    margin: 10px auto 0 auto;
+    background-color: blue;
+    color: rgb(247, 177, 191);
+    font-size: 25px;
+    font-weight: bold;
+    font-style: oblique;
+    text-align: center;
+    padding: 16px;
+    border: 3px solid rgb(19, 156, 202);
+    border-radius: 30px;
+    
+}
+
+/* Frequantly ask quesstions FAQ and share section*/
+
+#faq {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+#faq h2 {
+    text-align: center;
+}
+
+#faq .question {
+    background-color: rgb(114, 168, 248);
+    color: blue;
+    border: 3px solid blue;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 10px 0 0 0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#faq .question:hover {
+    background-color: rgb(148, 191, 255);
+    transform: translateY(-2px);
+}
+
+#faq .answer {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 3px solid blue;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 12px 18px;
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+/* Share Section Pill Buttons */
+#share {
+    margin: 20px auto;
+}
+
+#share a {
+    display: inline-block;
+    background-color: blue;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 10px 22px;
+    margin: 6px;
+    border: 3px solid yellow;
+    border-radius: 25px;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+#share a:hover {
+    background-color: rgb(84, 84, 177);
+    transform: translateY(-2px);
+}
+
+#share a:active {
+    transform: scale(0.96);
+}
+
+
+
+@media (max-width:600px) {
+    body {
+        padding: 10px;
+        border-width: 5px;
+    }
+}
